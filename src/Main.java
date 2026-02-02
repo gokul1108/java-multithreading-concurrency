@@ -65,24 +65,20 @@ public class Main {
         FutureTask<String> etaCalculator = new FutureTask<>(new ETACalculator());
         Thread etaThread = new Thread(etaCalculator);
         smsThread.start();
+
         System.out.println("Task SMS ON GOING");
         emailThread.start();
         System.out.println("Task EMAIL ON GOING");
         etaThread.start();
         System.out.println("Task ETA ON Going");
-
-
         try {
-
             smsThread.join();
             System.out.println("Task SMS completed");
             emailThread.join();
             System.out.println("Task Email completed");
             System.out.println(etaCalculator.get());
             etaThread.join();
-
             System.out.println("Task ETA completed");
-
 
         } catch (Exception e) {
             throw new RuntimeException(e);
